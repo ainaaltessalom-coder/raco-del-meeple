@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "juegos-alquiler-simple",
+    "slug": "juegos-alquiler-simple",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+  "favicon": "./assets/favicon.png",
+  "meta": {
+    "ogTitle": "Racó del Meeple",
+    "ogDescription": "Descobreix jocs per compartir moments.",
+    "ogImage": "https://res.cloudinary.com/dejtfylpz/image/upload/v1772188654/8b24910f-fa76-41d4-a5e1-23347555cbe0_ux81ui.jpg"
+  }
+},
+    "extra": {
+      "eas": {
+        "projectId": "6e86ea71-1fb7-44e9-911b-79e7863006d8"
+      }
+    },
+    "owner": "ainaltes"
+    
+  }
+}
