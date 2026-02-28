@@ -398,6 +398,10 @@ ListEmptyComponent={
               {jocModal.descripcio}
             </Text>
 
+            <Text style={styles.modalInfo}>
+              👥 {jocModal.jugadors} · ⏱ {jocModal.durada} · 🎂 {jocModal.edat}
+            </Text>
+
             <TouchableOpacity
               style={styles.modalButton}
               onPress={() => reservar(jocModal)}
