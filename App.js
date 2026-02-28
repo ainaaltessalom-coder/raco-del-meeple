@@ -372,49 +372,8 @@ ListEmptyComponent={
   </View>
 )}
 
-    {jocModal && (
-      <View style={styles.overlay}>
-        <View style={styles.modalCard}>
-          <TouchableOpacity
-            style={styles.closeButton}
-            onPress={() => setJocModal(null)}
-          >
-            <Text style={styles.closeText}>✕</Text>
-          </TouchableOpacity>
+    
 
-          <View style={styles.modalImageContainer}>
-            <Image
-              source={{ uri: jocModal.imatgeUrl }}
-              style={styles.modalImage}
-            />
-          </View>
-
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>
-              {jocModal.nom}
-            </Text>
-
-            <Text style={styles.modalDescription}>
-              {jocModal.descripcio}
-            </Text>
-
-            <Text style={styles.modalInfo}>
-              👥 {jocModal.jugadors} · ⏱ {jocModal.durada} · 🎂 {jocModal.edat}
-            </Text>
-
-            <TouchableOpacity
-              style={styles.modalButton}
-              onPress={() => reservar(jocModal)}
-            >
-              <Text style={styles.modalButtonText}>
-                Reservar
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-        </View>
-      </View>
-    )}
        {menuObert && (
   <>
     <TouchableOpacity
@@ -465,7 +424,55 @@ ListEmptyComponent={
 
   </>
 )}
+  
+{jocModal && (
+      <View style={styles.overlay}>
+        <View style={styles.modalCard}>
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={() => setJocModal(null)}
+          >
+            <Text style={styles.closeText}>✕</Text>
+          </TouchableOpacity>
+
+          <View style={styles.modalImageContainer}>
+            <Image
+              source={{ uri: jocModal.imatgeUrl }}
+              style={styles.modalImage}
+            />
+          </View>
+
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>
+              {jocModal.nom}
+            </Text>
+
+            <Text style={styles.modalDescription}>
+              {jocModal.descripcio}
+            </Text>
+
+            <Text style={styles.modalInfo}>
+              👥 {jocModal.jugadors} · ⏱ {jocModal.durada} · 🎂 {jocModal.edat}
+            </Text>
+
+            <TouchableOpacity
+              style={styles.modalButton}
+              onPress={() => reservar(jocModal)}
+            >
+              <Text style={styles.modalButtonText}>
+                Reservar
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+        </View>
+      </View>
+    )}
+
   </View>
+
+  
+
 );
 }
 
@@ -688,21 +695,18 @@ overlay: {
   left: 0,
   right: 0,
   bottom: 0,
-  backgroundColor: "rgba(0,0,0,0.15)", // més suau
+  backgroundColor: "rgba(0,0,0,0.15)",
   justifyContent: "center",
   alignItems: "center",
-  paddingHorizontal: 20,
-  zIndex: 999,
-  elevation: 999,
 },
 
 modalCard: {
-  width: "100%",
+  width: "90%",              // no 100%
+  maxHeight: "85%",          // evita que surti de pantalla
   backgroundColor: "white",
   borderRadius: 20,
   overflow: "hidden",
-  paddingTop: 10,   // aire superior
-  paddingBottom: 10,
+
   shadowColor: "#000",
   shadowOffset: { width: 0, height: 8 },
   shadowOpacity: 0.08,
