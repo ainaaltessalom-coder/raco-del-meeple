@@ -15,6 +15,8 @@ import { db } from "./firebase";
 import { Animated } from "react-native";
 import { ImageBackground } from "react-native";
 import { TextInput } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+
 
 
 
@@ -112,6 +114,7 @@ useEffect(() => {
 
  return (
   <View style={styles.container}>
+    
 
     {/* TOP BAR */}
     
@@ -132,30 +135,53 @@ useEffect(() => {
   style={styles.hero}
   resizeMode="cover"
 >
+
+  {/* LOGO */}
+  <View style={styles.heroLogoContainer}>
+    <Image
+      source={require("./assets/images/logo.png")}
+      style={styles.heroLogo}
+      resizeMode="contain"
+    />
+  </View>
+
+  {/* DEGRADAT */}
+ <LinearGradient
+  start={{ x: 0.5, y: 0 }}
+  end={{ x: 0.5, y: 1 }}
+  colors={[
+  "rgba(255,255,255,0)",
+  "rgba(252,239,213,0.4)",
+  "rgba(252,239,213,0.85)",
+  "rgba(252,239,213,1)"
+]}
+locations={[0, 0.65,0.90, 1]}
+  style={styles.gradient}
+/>
+
+  
+
   <View style={styles.heroOverlay}>
 
     {/* FRASE */}
     <Text style={styles.heroTitle}>
       Connecta a través del joc.
     </Text>
-
+  
     {/* BUSCADOR */}
     <View style={styles.searchBar}>
-  <Ionicons name="search-outline" size={20} color="#888" />
-
-  <TextInput
-    placeholder="Quin joc vols jugar avui?"
-    placeholderTextColor="#888"
-    style={styles.searchInput}
-    value={textCerca}
-    onChangeText={(text) => {
-  setTextCerca(text);
-  setCategoriaSeleccionada(null);
-}}
-  />
-</View>
-
-    
+      <Ionicons name="search-outline" size={20} color="#888" />
+      <TextInput
+        placeholder="Quin joc vols jugar avui?"
+        placeholderTextColor="#888"
+        style={styles.searchInput}
+        value={textCerca}
+        onChangeText={(text) => {
+          setTextCerca(text);
+          setCategoriaSeleccionada(null);
+        }}
+      />
+    </View>
 
     <Text style={styles.heroSubtitle}>
       Tria, reserva i juga.
@@ -174,25 +200,28 @@ useEffect(() => {
 
 
               <FlatList
-                data={jocsDestacats}
-                horizontal
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
+                 data={jocsDestacats}
+                 horizontal
+                 showsHorizontalScrollIndicator={false}
+                 keyExtractor={(item) => item.id}
+
+                 snapToAlignment="start"
+                 decelerationRate="fast"
+                 contentContainerStyle={{ paddingHorizontal: 10 }}
+                 renderItem={({ item }) => (
                   <View style={styles.cardDestacat}>
-                    <TouchableOpacity
-                      onPress={() => setJocModal(item)}
-                    >
+                    <TouchableOpacity onPress={() => setJocModal(item)}>
                       <Image
                         source={{ uri: item.imatgeUrl }}
                         style={styles.imatgeDestacat}
-                      />
-                      <Text style={styles.nomDestacat}>
-                        {item.nom}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
               />
+        <Text style={styles.nomDestacat}>
+          {item.nom}
+        </Text>
+      </TouchableOpacity>
+    </View>
+  )}
+/>
             </View>
           )}
 
@@ -561,16 +590,34 @@ const styles = StyleSheet.create({
   /* ====== TOP BAR ====== */
   
   hero: {
-  height: 300,
-  justifyContent: "center",
+  height: 450,
+  justifyContent: "Flex-end",
+},
+
+gradient: {
+  ...StyleSheet.absoluteFillObject,
 },
 
 heroOverlay: {
   flex: 1,
-  backgroundColor: "rgba(0,0,0,0.20)",
-  justifyContent: "center",
+  justifyContent: "flex-end",
   alignItems: "center",
-  paddingHorizontal: 15,
+  paddingHorizontal: 30,
+  paddingTop: 20,
+  paddingBottom: 60,
+},
+
+heroLogoContainer: {
+  position: "absolute",
+  top: 60,   // ajusta segons safe area
+  width: "100%",
+  alignItems: "center",
+  zIndex: 2,
+},
+
+heroLogo: {
+  width: 160,
+  height: 50,
 },
 
 searchBar: {
@@ -581,7 +628,7 @@ searchBar: {
   paddingHorizontal: 15,
   flexDirection: "row",
   alignItems: "center",
-  marginBottom: 5,
+  marginBottom: 0,
   maxWidth: 320,
 
   shadowColor: "#000",
@@ -622,30 +669,33 @@ emptyText: {
   lineHeight: 20,
 },
 
+
 heroTitle: {
   color: "white",
   fontSize: 33,
   fontWeight: "800",
-  lineHeight: 40,
+  lineHeight: 45,
   marginBottom: 12,
   textAlign: "center",
-  textShadowColor: "rgba(0,0,0,0.4)",
-  textShadowOffset: { width: 0, height: 2 },
-  textShadowRadius: 6,
   maxWidth: 360,
+
+  textShadowColor: "rgba(0, 0, 0, 0.7",
+  textShadowOffset: { width: 0, height: 2 },
+  textShadowRadius:7,  
 },
 
 heroSubtitle: {
   color: "white",
   fontWeight: "500",
   fontSize: 18,
-  lineHeight: 28,
+  lineHeight: 40,
   marginBottom: 30,
   textAlign: "center",
-  textShadowColor: "rgba(0,0,0,0.4)",
-  textShadowOffset: { width: 0, height: 2 },
-  textShadowRadius: 6,
   maxWidth: 320,
+
+  textShadowColor: "rgba(0, 0, 0, 0.5",
+  textShadowOffset: { width: 0, height: 2 },
+  textShadowRadius:7,  
 },
 
 /* ====== DESTACTATS ====== */
